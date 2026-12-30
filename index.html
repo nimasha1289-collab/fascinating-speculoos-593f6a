@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b14">
+<title>APEX PLAY — Game Hub</title>
+<style>
+:root{--bg:#070b14;--blue:#20caff;--white:#f4f8ff;--muted:#9aabc2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263d70 0,transparent 48%),var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,5vw,70px);background:#080f1ded;border-bottom:1px solid #ffffff18;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:950;font-size:20px;letter-spacing:2px}.mark{width:42px;height:36px;display:grid;place-items:center;border:1px solid #39d5ff80;border-radius:11px;background:linear-gradient(135deg,#123d60,#171c42);font-size:23px;animation:glow 3s infinite}.brand span{color:var(--blue)}
+nav{display:flex;gap:6px}nav a{color:#b9c8dc;text-decoration:none;padding:11px 14px;border-radius:9px;font-weight:700;font-size:14px;transition:.25s}nav a:hover{color:#fff;background:#18304a}
+main{max-width:1180px;margin:auto;padding:32px 20px 60px}
+.page{display:none;min-height:65vh}.page:target{display:block;animation:enter .65s ease both}
+body:not(:has(.page:target)) #home{display:block;animation:enter .65s ease both}
+.hero{min-height:520px;position:relative;overflow:hidden;border:1px solid #ffffff20;border-radius:25px;background:linear-gradient(110deg,#0b1930f2 5%,#101a31d9 55%,#17163bb8),radial-gradient(ellipse at 78% 55%,#245d9a,#11172e 55%);display:flex;align-items:center;padding:clamp(28px,6vw,76px);box-shadow:0 25px 90px #0008}
+.hero:before{content:"";position:absolute;width:58%;height:65%;right:-5%;bottom:2%;background:linear-gradient(145deg,transparent 15%,#1b9dce22 16%,#192c4a 17%,#101a2b 70%,transparent 71%);transform:skewX(-18deg);animation:float 7s ease-in-out infinite}
+.hero:after{content:"🏎️";position:absolute;right:5%;top:23%;font-size:clamp(100px,19vw,235px);filter:drop-shadow(0 20px 25px #0009);animation:car 4.8s ease-in-out infinite}
+.copy{position:relative;z-index:2;max-width:610px;animation:slide .8s ease both}.eyebrow{font-size:12px;font-weight:800;letter-spacing:4px;color:var(--blue)}h1{font-size:clamp(42px,7vw,78px);line-height:.98;margin:18px 0;font-weight:950;font-style:italic;letter-spacing:-2px}h1 em{font-style:normal;color:var(--blue);text-shadow:0 0 25px #20caff50}.hero p{max-width:470px;color:#bdcbe0;line-height:1.7}.primary{display:inline-block;margin-top:20px;padding:14px 22px;border-radius:10px;background:linear-gradient(100deg,#20caff,#547cff);color:#06111c;font-weight:900;text-decoration:none;transition:.25s}.primary:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:8px 0 20px}.head h2{font-size:30px;margin:0}.head p{color:var(--muted);margin:0}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.game{display:flex;gap:17px;align-items:center;padding:19px;background:linear-gradient(145deg,#14243a,#0d1524);border:1px solid #ffffff1b;border-radius:17px;min-height:155px;transition:.3s}.game:hover{transform:translateY(-5px);border-color:#20caff88;box-shadow:0 15px 35px #0005}.num{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#173b5b,#28204d);border:1px solid #3dcfff55;color:var(--blue);font-size:22px;font-weight:950}.details{flex:1}.details h3{font-size:20px;margin:0 0 7px}.details p{font-size:13px;color:var(--muted);margin:0 0 14px}.open{display:inline-block;text-decoration:none;color:#06111c;background:var(--blue);font-weight:900;font-size:13px;padding:10px 14px;border-radius:8px}
+.about{max-width:760px;margin:35px auto;padding:clamp(25px,5vw,50px);text-align:center;border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(145deg,#142640,#11162c);box-shadow:0 22px 70px #0005}.about .car{font-size:68px;animation:car 4.8s ease-in-out infinite}.about h2{font-size:35px;margin:8px 0 12px}.about p{color:#b6c5d9;line-height:1.7}.maker{margin-top:26px;padding:18px;border-radius:13px;background:#091321;border:1px solid #ffffff16}.maker strong{display:block;color:var(--blue);font-size:20px;margin-top:7px}.hotline{margin-top:15px;color:#b9c9dd}.hotline b{color:#fff}
+footer{text-align:center;color:#6f829e;font-size:12px;padding:22px;border-top:1px solid #ffffff12}
+@keyframes enter{from{opacity:0;transform:translateY(20px) scale(.99);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}@keyframes slide{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}@keyframes car{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-13px) rotate(-2deg)}}@keyframes float{0%,100%{transform:skewX(-18deg) translateY(0)}50%{transform:skewX(-18deg) translateY(-10px)}}@keyframes glow{50%{box-shadow:0 0 26px #19caff66}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:700px){header{height:64px;padding:0 10px}.brand{font-size:15px;letter-spacing:1px}.mark{width:34px;height:31px;font-size:18px}nav{gap:1px}nav a{padding:9px 8px;font-size:12px}main{padding:20px 12px 42px}.hero{min-height:570px;align-items:flex-start;padding:36px 23px}.hero:after{font-size:120px;right:2%;top:auto;bottom:12%}.hero:before{width:90%;height:43%;right:-12%;bottom:4%}.copy{max-width:100%}.games{grid-template-columns:1fr}.head{align-items:start;flex-direction:column}.game{padding:15px;gap:13px}.num{width:49px;height:49px;flex-basis:49px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark">🏎️</div><div>APEX <span>PLAY</span></div></div>
+ <nav><a href="#home">Home</a><a href="#games">Games</a><a href="#about">About</a></nav>
+</header>
+<main>
+ <section class="page" id="home">
+  <div class="hero"><div class="copy">
+   <div class="eyebrow">WELCOME TO APEX PLAY</div>
+   <h1>PLAY<br><em>WITHOUT</em><br>LIMITS.</h1>
+   <p>Discover exciting games, jump into the action and enjoy your next gaming adventure. Your game collection starts here.</p>
+   <a class="primary" href="#games">EXPLORE GAMES ↗</a>
+  </div></div>
+ </section>
+ <section class="page" id="games">
+  <div class="head"><div><div class="eyebrow">GAME LIBRARY</div><h2>Choose Your Game</h2></div><p>More games coming soon</p></div>
+  <div class="games">
+   <article class="game"><div class="num">01</div><div class="details"><h3>Coming Soon</h3><p>New game will be added here.</p><span class="open" style="opacity:.55">COMING SOON</span></div></article>
+   <article class="game"><div class="num">02</div><div class="details"><h3>New Car Game</h3><p>Open and play the new car racing game.</p><a class="open" href="https://frabjous-granita-9b8c11.netlify.app/" target="_blank" rel="noopener noreferrer">OPEN GAME ↗</a></div></article>
+  </div>
+ </section>
+ <section class="page" id="about">
+  <div class="about"><div class="car">🏎️</div><div class="eyebrow">ABOUT THIS WEBSITE</div><h2>APEX PLAY</h2><p>A gaming website made to share and enjoy games. Explore the Games page to find the available titles.</p><div class="maker">MAKER<strong>Nipun Avishka</strong></div><div class="hotline">HOTLINE <b>Number not displayed</b></div></div>
+ </section>
+</main>
+<footer>© 2026 APEX PLAY · Made by Nipun Avishka</footer>
+</body>
+</html>
